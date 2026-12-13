@@ -46,6 +46,17 @@
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        };
+        // Voorkom wit flitsen bij herladen als dark mode actief is
+        if (localStorage.getItem('westside-theme') === 'dark' || (!('westside-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
     
     <!-- Custom CSS voor de organische stijl -->
     <style>
@@ -61,6 +72,12 @@
             color: var(--text-dark);
             font-family: 'Nunito', sans-serif;
             background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        html.dark body {
+            background-color: #161614;
+            color: #EAE8DF;
         }
 
         .font-amatic {
@@ -91,6 +108,13 @@
             transform: translateY(-2px);
         }
 
+        html.dark .organic-shadow {
+            box-shadow: 4px 4px 15px rgba(0,0,0,0.35);
+        }
+        html.dark .organic-shadow:hover {
+            box-shadow: 6px 6px 20px rgba(0,0,0,0.5);
+        }
+
         /* Modal animatie classes */
         .modal-active { display: flex !important; }
         .modal-fade-in { opacity: 1 !important; }
@@ -100,20 +124,36 @@
 <body class="min-h-screen flex flex-col selection:bg-[#E6A024] selection:text-white">
 
     <!-- Bovenbalk (Top Navigation) -->
-    <nav class="w-full flex justify-between items-center p-4 border-b border-[#E6A024]/20 bg-[#FDFCF8]/90 backdrop-blur-md sticky top-0 z-50">
+    <nav class="w-full flex justify-between items-center p-4 border-b border-[#E6A024]/20 bg-[#FDFCF8]/90 dark:bg-[#161614]/90 backdrop-blur-md sticky top-0 z-50 transition-colors duration-300">
         <!-- Links: Status -->
         <div class="flex items-center space-x-3">
             <div id="statusIndicator" class="w-3 h-3 rounded-full status-dot"></div>
             <span id="statusText" class="font-amatic text-2xl font-bold tracking-wide mt-1">LADEN...</span>
         </div>
         
-        <!-- Rechts: Taalkeuze -->
-        <div class="flex space-x-3 text-2xl font-bold font-amatic mt-1">
-            <button onclick="setLanguage('nl')" data-lang-btn="nl" class="text-[#385A1F] hover:text-[#E6A024] transition-colors">NL</button>
-            <span class="text-gray-300">|</span>
-            <button onclick="setLanguage('fr')" data-lang-btn="fr" class="text-gray-400 hover:text-[#E6A024] transition-colors">FR</button>
-            <span class="text-gray-300">|</span>
-            <button onclick="setLanguage('en')" data-lang-btn="en" class="text-gray-400 hover:text-[#E6A024] transition-colors">EN</button>
+        <!-- Rechts: Dark Mode knop (links) + Taalkeuze -->
+        <div class="flex items-center space-x-4">
+            <!-- Simpel Maantje & Zonnetje -->
+            <button onclick="toggleDarkMode()" aria-label="Dark mode wisselen" title="Dark mode"
+                    class="p-1.5 rounded-full text-[#385A1F] dark:text-[#E6A024] hover:text-[#E6A024] dark:hover:text-[#FDFCF8] hover:bg-[#E6A024]/10 transition-colors">
+                <!-- Maantje (zichtbaar in light mode) -->
+                <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                </svg>
+                <!-- Zonnetje (zichtbaar in dark mode) -->
+                <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                </svg>
+            </button>
+
+            <!-- Taalkeuze -->
+            <div class="flex space-x-3 text-2xl font-bold font-amatic mt-1">
+                <button onclick="setLanguage('nl')" data-lang-btn="nl" class="text-[#385A1F] dark:text-[#8BC34A] hover:text-[#E6A024] dark:hover:text-[#E6A024] transition-colors">NL</button>
+                <span class="text-gray-300 dark:text-gray-600">|</span>
+                <button onclick="setLanguage('fr')" data-lang-btn="fr" class="text-gray-400 dark:text-gray-500 hover:text-[#E6A024] dark:hover:text-[#E6A024] transition-colors">FR</button>
+                <span class="text-gray-300 dark:text-gray-600">|</span>
+                <button onclick="setLanguage('en')" data-lang-btn="en" class="text-gray-400 dark:text-gray-500 hover:text-[#E6A024] dark:hover:text-[#E6A024] transition-colors">EN</button>
+            </div>
         </div>
     </nav>
 
@@ -129,50 +169,50 @@
         
         <!-- Hoofdknop (Opent Takeaway modal) -->
         <button onclick="openModal()" 
-           class="bg-[#385A1F] text-[#FDFCF8] font-amatic text-3xl md:text-5xl font-bold px-10 py-4 md:px-14 md:py-5 rounded-full shadow-lg hover:bg-[#2c4718] hover:shadow-xl transition-all transform hover:scale-105 mt-2" data-i18n="btn_order">
+           class="bg-[#385A1F] dark:bg-[#467027] text-[#FDFCF8] font-amatic text-3xl md:text-5xl font-bold px-10 py-4 md:px-14 md:py-5 rounded-full shadow-lg hover:bg-[#2c4718] dark:hover:bg-[#385A1F] hover:shadow-xl transition-all transform hover:scale-105 mt-2" data-i18n="btn_order">
             Bestel nu op Takeaway.com
         </button>
 
         <!-- Tweede hoofdknop (Opent Appartementen modal) -->
         <button onclick="openAptModal()" 
-           class="bg-[#385A1F] text-[#FDFCF8] font-amatic text-3xl md:text-5xl font-bold px-10 py-4 md:px-14 md:py-5 rounded-full shadow-lg hover:bg-[#2c4718] hover:shadow-xl transition-all transform hover:scale-105 mt-4" data-i18n="btn_apartments">
+           class="bg-[#385A1F] dark:bg-[#467027] text-[#FDFCF8] font-amatic text-3xl md:text-5xl font-bold px-10 py-4 md:px-14 md:py-5 rounded-full shadow-lg hover:bg-[#2c4718] dark:hover:bg-[#385A1F] hover:shadow-xl transition-all transform hover:scale-105 mt-4" data-i18n="btn_apartments">
             Boek nu een appartement
         </button>
     </header>
 
     <!-- Onze Essentials (Producten) -->
     <section class="max-w-5xl mx-auto w-full px-4 py-12">
-        <h2 class="font-amatic text-5xl md:text-6xl text-center font-bold mb-10"><span class="text-[#385A1F]" data-i18n="our">ONZE</span> <span class="text-[#E6A024]" data-i18n="essentials">ESSENTIALS</span></h2>
+        <h2 class="font-amatic text-5xl md:text-6xl text-center font-bold mb-10"><span class="text-[#385A1F] dark:text-[#8BC34A]" data-i18n="our">ONZE</span> <span class="text-[#E6A024]" data-i18n="essentials">ESSENTIALS</span></h2>
         
         <!-- 2x2 Grid -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             
             <!-- Tile 1 -->
-            <div class="bg-white organic-shadow rounded-2xl p-6 flex flex-col items-center justify-center aspect-square text-center border-2 border-transparent hover:border-[#E6A024]/30 group">
+            <div class="bg-white dark:bg-[#22221E] organic-shadow rounded-2xl p-6 flex flex-col items-center justify-center aspect-square text-center border-2 border-transparent hover:border-[#E6A024]/30 group">
                 <svg class="w-12 h-12 mb-4 text-[#E6A024] group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z"></path></svg>
-                <h3 class="font-amatic text-[#385A1F] font-bold text-3xl mb-1 mt-2" data-i18n="drinks">DRINKS</h3>
-                <p class="text-sm text-gray-500 font-semibold" data-i18n="drinks_desc">Fris, bier & spirits</p>
+                <h3 class="font-amatic text-[#385A1F] dark:text-[#8BC34A] font-bold text-3xl mb-1 mt-2" data-i18n="drinks">DRINKS</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-300 font-semibold" data-i18n="drinks_desc">Fris, bier & spirits</p>
             </div>
 
             <!-- Tile 2 -->
-            <div class="bg-white organic-shadow rounded-2xl p-6 flex flex-col items-center justify-center aspect-square text-center border-2 border-transparent hover:border-[#E6A024]/30 group">
+            <div class="bg-white dark:bg-[#22221E] organic-shadow rounded-2xl p-6 flex flex-col items-center justify-center aspect-square text-center border-2 border-transparent hover:border-[#E6A024]/30 group">
                 <svg class="w-12 h-12 mb-4 text-[#E6A024] group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
-                <h3 class="font-amatic text-[#385A1F] font-bold text-3xl mb-1 mt-2" data-i18n="snacks">SNACKS</h3>
-                <p class="text-sm text-gray-500 font-semibold" data-i18n="snacks_desc">Chips & zoetigheden</p>
+                <h3 class="font-amatic text-[#385A1F] dark:text-[#8BC34A] font-bold text-3xl mb-1 mt-2" data-i18n="snacks">SNACKS</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-300 font-semibold" data-i18n="snacks_desc">Chips & zoetigheden</p>
             </div>
 
             <!-- Tile 3 -->
-            <div class="bg-white organic-shadow rounded-2xl p-6 flex flex-col items-center justify-center aspect-square text-center border-2 border-transparent hover:border-[#E6A024]/30 group">
+            <div class="bg-white dark:bg-[#22221E] organic-shadow rounded-2xl p-6 flex flex-col items-center justify-center aspect-square text-center border-2 border-transparent hover:border-[#E6A024]/30 group">
                 <svg class="w-12 h-12 mb-4 text-[#E6A024] group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 0a2 2 0 100 4 2 2 0 000-4z"></path></svg>
-                <h3 class="font-amatic text-[#385A1F] font-bold text-3xl mb-1 mt-2" data-i18n="food">ETEN</h3>
-                <p class="text-sm text-gray-500 font-semibold" data-i18n="food_desc">Maaltijden & brood</p>
+                <h3 class="font-amatic text-[#385A1F] dark:text-[#8BC34A] font-bold text-3xl mb-1 mt-2" data-i18n="food">ETEN</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-300 font-semibold" data-i18n="food_desc">Maaltijden & brood</p>
             </div>
 
             <!-- Tile 4 -->
-            <div class="bg-white organic-shadow rounded-2xl p-6 flex flex-col items-center justify-center aspect-square text-center border-2 border-transparent hover:border-[#E6A024]/30 group">
+            <div class="bg-white dark:bg-[#22221E] organic-shadow rounded-2xl p-6 flex flex-col items-center justify-center aspect-square text-center border-2 border-transparent hover:border-[#E6A024]/30 group">
                 <svg class="w-12 h-12 mb-4 text-[#E6A024] group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                <h3 class="font-amatic text-[#385A1F] font-bold text-3xl mb-1 mt-2" data-i18n="vapes">MEER</h3>
-                <p class="text-sm text-gray-500 font-semibold" data-i18n="vapes_desc">Vapes & benodigdheden</p>
+                <h3 class="font-amatic text-[#385A1F] dark:text-[#8BC34A] font-bold text-3xl mb-1 mt-2" data-i18n="vapes">MEER</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-300 font-semibold" data-i18n="vapes_desc">Vapes & benodigdheden</p>
             </div>
 
         </div>
@@ -180,77 +220,77 @@
 
     <!-- Onze Locaties (Navigation & Info) -->
     <section class="max-w-4xl mx-auto w-full px-4 py-12 mb-10">
-        <h2 class="font-amatic text-5xl md:text-6xl text-center font-bold mb-10"><span class="text-[#385A1F]" data-i18n="our_locations">ONZE</span> <span class="text-[#E6A024]" data-i18n="locations">LOCATIES</span></h2>
+        <h2 class="font-amatic text-5xl md:text-6xl text-center font-bold mb-10"><span class="text-[#385A1F] dark:text-[#8BC34A]" data-i18n="our_locations">ONZE</span> <span class="text-[#E6A024]" data-i18n="locations">LOCATIES</span></h2>
         
         <div class="space-y-8">
             <!-- Locatie 1 (Prof. J. Vercoulliestraat - Westside Nachtwinkel 1) -->
-            <div class="bg-white organic-shadow p-6 md:p-10 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center border-2 border-[#E6A024]/10 hover:border-[#E6A024]/40 transition-colors">
+            <div class="bg-white dark:bg-[#22221E] organic-shadow p-6 md:p-10 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center border-2 border-[#E6A024]/10 hover:border-[#E6A024]/40 transition-colors">
                 <div class="mb-6 md:mb-0">
                     <div class="flex items-end mb-4 select-none">
                         <div class="flex flex-col items-start leading-[0.7]">
                             <span class="font-amatic text-[3.5rem] text-[#E6A024] font-bold">WEST</span>
                             <span class="font-amatic text-[3.5rem] text-[#E6A024] font-bold">SIDE</span>
                         </div>
-                        <span class="font-amatic text-[5.5rem] text-[#385A1F] font-bold leading-[0.6] ml-2">1</span>
+                        <span class="font-amatic text-[5.5rem] text-[#385A1F] dark:text-[#8BC34A] font-bold leading-[0.6] ml-2">1</span>
                         <span class="font-amatic text-3xl md:text-4xl text-gray-400 font-bold ml-4 pb-1 hidden sm:block" data-i18n="loc1_region">WESTERKWARTIER</span>
                     </div>
                     
-                    <p class="text-gray-600 font-medium mb-1 flex items-center mt-4 md:mt-0">
-                        <svg class="w-5 h-5 mr-2 text-[#385A1F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <p class="text-gray-600 dark:text-gray-300 font-medium mb-1 flex items-center mt-4 md:mt-0">
+                        <svg class="w-5 h-5 mr-2 text-[#385A1F] dark:text-[#8BC34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                         Prof. J. Vercoulliestraat 30, 8400 Oostende
                     </p>
                     <p class="font-bold text-sm mt-3 status-time">Status laden...</p>
                 </div>
                 <a href="https://www.google.com/maps/dir/?api=1&destination=Westside+Nachtwinkel+1,+Professor+Jozef+Vercoulliestraat+30,+8400+Oostende" target="_blank" rel="noopener noreferrer"
-                   class="bg-[#FDFCF8] border-2 border-[#385A1F] text-[#385A1F] hover:bg-[#385A1F] hover:text-white font-amatic text-2xl md:text-3xl font-bold px-8 py-2 md:py-3 rounded-full transition-colors whitespace-nowrap w-full md:w-auto text-center mt-2 md:mt-0 shadow-sm" data-i18n="route">
+                   class="bg-[#FDFCF8] dark:bg-[#161614] border-2 border-[#385A1F] dark:border-[#8BC34A] text-[#385A1F] dark:text-[#8BC34A] hover:bg-[#385A1F] dark:hover:bg-[#8BC34A] hover:text-white dark:hover:text-[#161614] font-amatic text-2xl md:text-3xl font-bold px-8 py-2 md:py-3 rounded-full transition-colors whitespace-nowrap w-full md:w-auto text-center mt-2 md:mt-0 shadow-sm" data-i18n="route">
                     Routebeschrijving
                 </a>
             </div>
 
             <!-- Locatie 2 (Torhoutsesteenweg - westside1 nachtwinkel) -->
-            <div class="bg-white organic-shadow p-6 md:p-10 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center border-2 border-[#E6A024]/10 hover:border-[#E6A024]/40 transition-colors">
+            <div class="bg-white dark:bg-[#22221E] organic-shadow p-6 md:p-10 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center border-2 border-[#E6A024]/10 hover:border-[#E6A024]/40 transition-colors">
                 <div class="mb-6 md:mb-0">
                     <div class="flex items-end mb-4 select-none">
                         <div class="flex flex-col items-start leading-[0.7]">
                             <span class="font-amatic text-[3.5rem] text-[#E6A024] font-bold">WEST</span>
                             <span class="font-amatic text-[3.5rem] text-[#E6A024] font-bold">SIDE</span>
                         </div>
-                        <span class="font-amatic text-[5.5rem] text-[#385A1F] font-bold leading-[0.6] ml-2">2</span>
+                        <span class="font-amatic text-[5.5rem] text-[#385A1F] dark:text-[#8BC34A] font-bold leading-[0.6] ml-2">2</span>
                         <span class="font-amatic text-3xl md:text-4xl text-gray-400 font-bold ml-4 pb-1 hidden sm:block" data-i18n="loc2_region">CENTRUM</span>
                     </div>
 
-                    <p class="text-gray-600 font-medium mb-1 flex items-center mt-4 md:mt-0">
-                        <svg class="w-5 h-5 mr-2 text-[#385A1F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <p class="text-gray-600 dark:text-gray-300 font-medium mb-1 flex items-center mt-4 md:mt-0">
+                        <svg class="w-5 h-5 mr-2 text-[#385A1F] dark:text-[#8BC34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                         Torhoutsesteenweg 444, 8400 Oostende
                     </p>
                     <p class="font-bold text-sm mt-3 status-time">Status laden...</p>
                 </div>
                 <a href="https://www.google.com/maps/dir/?api=1&destination=westside1+nachtwinkel,+Torhoutsesteenweg+444,+8400+Oostende" target="_blank" rel="noopener noreferrer"
-                   class="bg-[#FDFCF8] border-2 border-[#385A1F] text-[#385A1F] hover:bg-[#385A1F] hover:text-white font-amatic text-2xl md:text-3xl font-bold px-8 py-2 md:py-3 rounded-full transition-colors whitespace-nowrap w-full md:w-auto text-center mt-2 md:mt-0 shadow-sm" data-i18n="route">
+                   class="bg-[#FDFCF8] dark:bg-[#161614] border-2 border-[#385A1F] dark:border-[#8BC34A] text-[#385A1F] dark:text-[#8BC34A] hover:bg-[#385A1F] dark:hover:bg-[#8BC34A] hover:text-white dark:hover:text-[#161614] font-amatic text-2xl md:text-3xl font-bold px-8 py-2 md:py-3 rounded-full transition-colors whitespace-nowrap w-full md:w-auto text-center mt-2 md:mt-0 shadow-sm" data-i18n="route">
                     Routebeschrijving
                 </a>
             </div>
 
             <!-- Locatie 3 (Westside Appartementen - Exact straatadres Torhoutsesteenweg 444) -->
-            <div class="bg-white organic-shadow p-6 md:p-10 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center border-2 border-[#E6A024]/10 hover:border-[#E6A024]/40 transition-colors">
+            <div class="bg-white dark:bg-[#22221E] organic-shadow p-6 md:p-10 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center border-2 border-[#E6A024]/10 hover:border-[#E6A024]/40 transition-colors">
                 <div class="mb-6 md:mb-0">
                     <div class="flex items-end mb-4 select-none flex-wrap gap-y-2">
                         <div class="flex flex-col items-start leading-[0.7]">
                             <span class="font-amatic text-[3.5rem] text-[#E6A024] font-bold">WEST</span>
                             <span class="font-amatic text-[3.5rem] text-[#E6A024] font-bold">SIDE</span>
                         </div>
-                        <span class="font-amatic text-[3rem] sm:text-[4rem] text-[#385A1F] font-bold leading-[0.75] ml-3 pb-1" data-i18n="loc3_apartments">APPARTEMENTEN</span>
+                        <span class="font-amatic text-[3rem] sm:text-[4rem] text-[#385A1F] dark:text-[#8BC34A] font-bold leading-[0.75] ml-3 pb-1" data-i18n="loc3_apartments">APPARTEMENTEN</span>
                         <span class="font-amatic text-3xl md:text-4xl text-gray-400 font-bold ml-4 pb-1 hidden sm:block" data-i18n="loc2_region">CENTRUM</span>
                     </div>
 
-                    <p class="text-gray-600 font-medium mb-1 flex items-center mt-4 md:mt-0">
-                        <svg class="w-5 h-5 mr-2 text-[#385A1F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <p class="text-gray-600 dark:text-gray-300 font-medium mb-1 flex items-center mt-4 md:mt-0">
+                        <svg class="w-5 h-5 mr-2 text-[#385A1F] dark:text-[#8BC34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                         Torhoutsesteenweg 444, 8400 Oostende
                     </p>
-                    <p class="font-bold text-sm mt-3 text-[#385A1F]" data-i18n="loc3_subtitle">West Side Roses Appartement & West Side Appartement</p>
+                    <p class="font-bold text-sm mt-3 text-[#385A1F] dark:text-[#8BC34A]" data-i18n="loc3_subtitle">West Side Roses Appartement & West Side Appartement</p>
                 </div>
                 <a href="https://www.google.com/maps/dir/?api=1&destination=Torhoutsesteenweg+444,+8400+Oostende" target="_blank" rel="noopener noreferrer"
-                   class="bg-[#FDFCF8] border-2 border-[#385A1F] text-[#385A1F] hover:bg-[#385A1F] hover:text-white font-amatic text-2xl md:text-3xl font-bold px-8 py-2 md:py-3 rounded-full transition-colors whitespace-nowrap w-full md:w-auto text-center mt-2 md:mt-0 shadow-sm" data-i18n="route">
+                   class="bg-[#FDFCF8] dark:bg-[#161614] border-2 border-[#385A1F] dark:border-[#8BC34A] text-[#385A1F] dark:text-[#8BC34A] hover:bg-[#385A1F] dark:hover:bg-[#8BC34A] hover:text-white dark:hover:text-[#161614] font-amatic text-2xl md:text-3xl font-bold px-8 py-2 md:py-3 rounded-full transition-colors whitespace-nowrap w-full md:w-auto text-center mt-2 md:mt-0 shadow-sm" data-i18n="route">
                     Routebeschrijving
                 </a>
             </div>
@@ -258,94 +298,100 @@
     </section>
 
     <!-- Footer -->
-    <footer class="mt-auto py-10 border-t border-[#E6A024]/20 bg-white text-center">
-        <div class="space-y-2 text-gray-500 text-sm">
-            <p class="font-bold text-[#385A1F] text-lg">Westside BVBA</p>
+    <footer class="mt-auto py-10 border-t border-[#E6A024]/20 bg-white dark:bg-[#1C1C19] text-center transition-colors duration-300">
+        <div class="space-y-2 text-gray-500 dark:text-gray-400 text-sm">
+            <p class="font-bold text-[#385A1F] dark:text-[#8BC34A] text-lg">Westside BVBA</p>
             <p><span data-i18n="company_number">Ondernemingsnummer</span>: BE 0889.453.673</p>
             <p class="mt-4 pt-6 inline-block font-medium">&copy; 2026 Westside Oostende</p>
         </div>
     </footer>
 
     <!-- Order Modal (Takeaway.com Popup) -->
-    <div id="orderModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
-        <div class="bg-white organic-shadow rounded-3xl p-6 md:p-10 max-w-2xl w-full border-2 border-[#E6A024]/20 transform scale-95 transition-transform duration-300 shadow-2xl relative">
+    <div id="orderModal" class="fixed inset-0 bg-black/50 dark:bg-black/70 backdrop-blur-sm z-[100] hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white dark:bg-[#22221E] organic-shadow rounded-3xl p-6 md:p-10 max-w-2xl w-full border-2 border-[#E6A024]/20 transform scale-95 transition-transform duration-300 shadow-2xl relative">
             <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-[#d9534f] transition-colors p-2">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
             
-            <h2 class="font-amatic text-4xl md:text-5xl font-bold text-[#385A1F] mb-8 text-center" data-i18n="modal_title">Kies je locatie</h2>
+            <h2 class="font-amatic text-4xl md:text-5xl font-bold text-[#385A1F] dark:text-[#8BC34A] mb-8 text-center" data-i18n="modal_title">Kies je locatie</h2>
             
             <div class="grid md:grid-cols-2 gap-6">
                 <!-- Optie 1 -->
-                <a id="link-loc1" href="https://www.takeaway.com/be/menu/west-side-1-oostende" target="_blank" rel="noopener noreferrer" onclick="closeModal()" class="block p-6 border-2 border-gray-100 rounded-2xl hover:border-[#E6A024] hover:bg-[#FDFCF8] transition-all group organic-shadow text-center md:text-left relative overflow-hidden">
+                <a id="link-loc1" href="https://www.takeaway.com/be/menu/west-side-1-oostende" target="_blank" rel="noopener noreferrer" onclick="closeModal()" class="block p-6 border-2 border-gray-100 dark:border-[#33332D] rounded-2xl hover:border-[#E6A024] dark:hover:border-[#E6A024] hover:bg-[#FDFCF8] dark:hover:bg-[#2A2A25] transition-all group organic-shadow text-center md:text-left relative overflow-hidden">
                     <div class="font-amatic text-4xl text-[#E6A024] font-bold mb-2 group-hover:scale-105 transition-transform origin-center md:origin-left">WEST SIDE 1</div>
                     <div class="text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider" data-i18n="loc1_region">WESTERKWARTIER</div>
-                    <p class="text-sm text-gray-600 font-medium">Prof. J. Vercoulliestraat 30<br>8400 Oostende</p>
-                    <svg class="absolute bottom-4 right-4 w-10 h-10 text-gray-100 group-hover:text-[#E6A024]/20 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M19 6h-3V5c0-1.654-1.346-3-3-3h-2C9.346 2 8 3.346 8 5v1H5c-1.103 0-2 .897-2 2v12c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2V8c0-1.103-.897-2-2-2zM10 5c0-.551.449-1 1-1h2c.551 0 1 .449 1 1v1h-4V5zm10 15H4V8h16v12z"/><path d="M7 10h2v2H7zm8 0h2v2h-2z"/></svg>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 font-medium">Prof. J. Vercoulliestraat 30<br>8400 Oostende</p>
+                    <svg class="absolute bottom-4 right-4 w-10 h-10 text-gray-100 dark:text-[#2E2E29] group-hover:text-[#E6A024]/20 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M19 6h-3V5c0-1.654-1.346-3-3-3h-2C9.346 2 8 3.346 8 5v1H5c-1.103 0-2 .897-2 2v12c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2V8c0-1.103-.897-2-2-2zM10 5c0-.551.449-1 1-1h2c.551 0 1 .449 1 1v1h-4V5zm10 15H4V8h16v12z"/><path d="M7 10h2v2H7zm8 0h2v2h-2z"/></svg>
                 </a>
                 
                 <!-- Optie 2 -->
-                <a id="link-loc2" href="https://www.takeaway.com/be/menu/west-side-2" target="_blank" rel="noopener noreferrer" onclick="closeModal()" class="block p-6 border-2 border-gray-100 rounded-2xl hover:border-[#E6A024] hover:bg-[#FDFCF8] transition-all group organic-shadow text-center md:text-left relative overflow-hidden">
+                <a id="link-loc2" href="https://www.takeaway.com/be/menu/west-side-2" target="_blank" rel="noopener noreferrer" onclick="closeModal()" class="block p-6 border-2 border-gray-100 dark:border-[#33332D] rounded-2xl hover:border-[#E6A024] dark:hover:border-[#E6A024] hover:bg-[#FDFCF8] dark:hover:bg-[#2A2A25] transition-all group organic-shadow text-center md:text-left relative overflow-hidden">
                     <div class="font-amatic text-4xl text-[#E6A024] font-bold mb-2 group-hover:scale-105 transition-transform origin-center md:origin-left">WEST SIDE 2</div>
                     <div class="text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider" data-i18n="loc2_region">CENTRUM</div>
-                    <p class="text-sm text-gray-600 font-medium">Torhoutsesteenweg 444<br>8400 Oostende</p>
-                    <svg class="absolute bottom-4 right-4 w-10 h-10 text-gray-100 group-hover:text-[#E6A024]/20 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M19 6h-3V5c0-1.654-1.346-3-3-3h-2C9.346 2 8 3.346 8 5v1H5c-1.103 0-2 .897-2 2v12c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2V8c0-1.103-.897-2-2-2zM10 5c0-.551.449-1 1-1h2c.551 0 1 .449 1 1v1h-4V5zm10 15H4V8h16v12z"/><path d="M7 10h2v2H7zm8 0h2v2h-2z"/></svg>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 font-medium">Torhoutsesteenweg 444<br>8400 Oostende</p>
+                    <svg class="absolute bottom-4 right-4 w-10 h-10 text-gray-100 dark:text-[#2E2E29] group-hover:text-[#E6A024]/20 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M19 6h-3V5c0-1.654-1.346-3-3-3h-2C9.346 2 8 3.346 8 5v1H5c-1.103 0-2 .897-2 2v12c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2V8c0-1.103-.897-2-2-2zM10 5c0-.551.449-1 1-1h2c.551 0 1 .449 1 1v1h-4V5zm10 15H4V8h16v12z"/><path d="M7 10h2v2H7zm8 0h2v2h-2z"/></svg>
                 </a>
             </div>
             
             <div class="mt-8 text-center">
-                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-800 font-bold text-sm underline decoration-2 underline-offset-4" data-i18n="modal_cancel">Annuleren</button>
+                <button onclick="closeModal()" class="text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 font-bold text-sm underline decoration-2 underline-offset-4" data-i18n="modal_cancel">Annuleren</button>
             </div>
         </div>
     </div>
 
     <!-- Apartments Modal (Booking.com Popup) -->
-    <div id="apartmentModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
-        <div class="bg-white organic-shadow rounded-3xl p-6 md:p-10 max-w-2xl w-full border-2 border-[#E6A024]/20 transform scale-95 transition-transform duration-300 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+    <div id="apartmentModal" class="fixed inset-0 bg-black/50 dark:bg-black/70 backdrop-blur-sm z-[100] hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white dark:bg-[#22221E] organic-shadow rounded-3xl p-6 md:p-10 max-w-2xl w-full border-2 border-[#E6A024]/20 transform scale-95 transition-transform duration-300 shadow-2xl relative max-h-[90vh] overflow-y-auto">
             <button onclick="closeAptModal()" class="absolute top-4 right-4 text-gray-400 hover:text-[#d9534f] transition-colors p-2">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
             
-            <h2 class="font-amatic text-4xl md:text-5xl font-bold text-[#385A1F] mb-8 text-center" data-i18n="apt_modal_title">Kies je appartement</h2>
+            <h2 class="font-amatic text-4xl md:text-5xl font-bold text-[#385A1F] dark:text-[#8BC34A] mb-8 text-center" data-i18n="apt_modal_title">Kies je appartement</h2>
             
             <div class="grid md:grid-cols-2 gap-6">
                 <!-- Appartement 1: West Side Roses Appartement -->
-                <a id="link-apt1" href="https://www.booking.com/hotel/be/west-side-roses-appartement.nl.html" target="_blank" rel="noopener noreferrer" onclick="closeAptModal()" class="flex flex-col justify-between p-6 border-2 border-gray-100 rounded-2xl hover:border-[#E6A024] hover:bg-[#FDFCF8] transition-all group organic-shadow text-center md:text-left relative overflow-hidden">
+                <a id="link-apt1" href="https://www.booking.com/hotel/be/west-side-roses-appartement.nl.html" target="_blank" rel="noopener noreferrer" onclick="closeAptModal()" class="flex flex-col justify-between p-6 border-2 border-gray-100 dark:border-[#33332D] rounded-2xl hover:border-[#E6A024] dark:hover:border-[#E6A024] hover:bg-[#FDFCF8] dark:hover:bg-[#2A2A25] transition-all group organic-shadow text-center md:text-left relative overflow-hidden">
                     <div class="relative z-10">
                         <div class="font-amatic text-3xl md:text-4xl text-[#E6A024] font-bold mb-2 group-hover:scale-105 transition-transform origin-center md:origin-left">WEST SIDE ROSES APPARTEMENT</div>
-                        <p class="text-sm text-gray-600 font-medium leading-relaxed mb-5" data-i18n="apt1_facilities">2 slaapkamers · Woonkamer · Volledig uitgeruste keuken · Gratis WiFi · Rookvrij · ~2 km van het strand</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 font-medium leading-relaxed mb-5" data-i18n="apt1_facilities">2 slaapkamers · Woonkamer · Volledig uitgeruste keuken · Gratis WiFi · Rookvrij · ~2 km van het strand</p>
                     </div>
                     <div class="relative z-10 pt-2">
-                        <span class="inline-block bg-[#385A1F] text-[#FDFCF8] group-hover:bg-[#2c4718] font-amatic text-2xl font-bold px-6 py-1.5 rounded-full transition-colors shadow-sm" data-i18n="btn_booking">
+                        <span class="inline-block bg-[#385A1F] dark:bg-[#467027] text-[#FDFCF8] group-hover:bg-[#2c4718] dark:group-hover:bg-[#385A1F] font-amatic text-2xl font-bold px-6 py-1.5 rounded-full transition-colors shadow-sm" data-i18n="btn_booking">
                             Boek op Booking.com
                         </span>
                     </div>
-                    <svg class="absolute bottom-4 right-4 w-10 h-10 text-gray-100 group-hover:text-[#E6A024]/20 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                    <svg class="absolute bottom-4 right-4 w-10 h-10 text-gray-100 dark:text-[#2E2E29] group-hover:text-[#E6A024]/20 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
                 </a>
                 
                 <!-- Appartement 2: West Side Appartement -->
-                <a id="link-apt2" href="https://www.booking.com/hotel/be/westside-n-w.nl.html" target="_blank" rel="noopener noreferrer" onclick="closeAptModal()" class="flex flex-col justify-between p-6 border-2 border-gray-100 rounded-2xl hover:border-[#E6A024] hover:bg-[#FDFCF8] transition-all group organic-shadow text-center md:text-left relative overflow-hidden">
+                <a id="link-apt2" href="https://www.booking.com/hotel/be/westside-n-w.nl.html" target="_blank" rel="noopener noreferrer" onclick="closeAptModal()" class="flex flex-col justify-between p-6 border-2 border-gray-100 dark:border-[#33332D] rounded-2xl hover:border-[#E6A024] dark:hover:border-[#E6A024] hover:bg-[#FDFCF8] dark:hover:bg-[#2A2A25] transition-all group organic-shadow text-center md:text-left relative overflow-hidden">
                     <div class="relative z-10">
                         <div class="font-amatic text-3xl md:text-4xl text-[#E6A024] font-bold mb-2 group-hover:scale-105 transition-transform origin-center md:origin-left">WEST SIDE APPARTEMENT</div>
-                        <p class="text-sm text-gray-600 font-medium leading-relaxed mb-5" data-i18n="apt2_facilities">2 slaapkamers · Uitzicht op de stad · Bad & douche · Uitgeruste keuken · Gratis WiFi · Rookvrij</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 font-medium leading-relaxed mb-5" data-i18n="apt2_facilities">2 slaapkamers · Uitzicht op de stad · Bad & douche · Uitgeruste keuken · Gratis WiFi · Rookvrij</p>
                     </div>
                     <div class="relative z-10 pt-2">
-                        <span class="inline-block bg-[#385A1F] text-[#FDFCF8] group-hover:bg-[#2c4718] font-amatic text-2xl font-bold px-6 py-1.5 rounded-full transition-colors shadow-sm" data-i18n="btn_booking">
+                        <span class="inline-block bg-[#385A1F] dark:bg-[#467027] text-[#FDFCF8] group-hover:bg-[#2c4718] dark:group-hover:bg-[#385A1F] font-amatic text-2xl font-bold px-6 py-1.5 rounded-full transition-colors shadow-sm" data-i18n="btn_booking">
                             Boek op Booking.com
                         </span>
                     </div>
-                    <svg class="absolute bottom-4 right-4 w-10 h-10 text-gray-100 group-hover:text-[#E6A024]/20 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                    <svg class="absolute bottom-4 right-4 w-10 h-10 text-gray-100 dark:text-[#2E2E29] group-hover:text-[#E6A024]/20 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
                 </a>
             </div>
             
             <div class="mt-8 text-center">
-                <button onclick="closeAptModal()" class="text-gray-500 hover:text-gray-800 font-bold text-sm underline decoration-2 underline-offset-4" data-i18n="modal_cancel">Annuleren</button>
+                <button onclick="closeAptModal()" class="text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 font-bold text-sm underline decoration-2 underline-offset-4" data-i18n="modal_cancel">Annuleren</button>
             </div>
         </div>
     </div>
 
-    <!-- Scripts (Vertalingen & Modal & Tijd) -->
+    <!-- Scripts (Dark Mode & Vertalingen & Modal & Tijd) -->
     <script>
+        // --- DARK MODE LOGICA ---
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('westside-theme', isDark ? 'dark' : 'light');
+        }
+
         // --- VERTALINGEN ---
         const translations = {
             nl: {
@@ -435,9 +481,9 @@
             
             document.querySelectorAll('[data-lang-btn]').forEach(btn => {
                 if(btn.getAttribute('data-lang-btn') === lang) {
-                    btn.className = "text-[#385A1F] hover:text-[#E6A024] transition-colors";
+                    btn.className = "text-[#385A1F] dark:text-[#8BC34A] hover:text-[#E6A024] dark:hover:text-[#E6A024] transition-colors";
                 } else {
-                    btn.className = "text-gray-400 hover:text-[#E6A024] transition-colors";
+                    btn.className = "text-gray-400 dark:text-gray-500 hover:text-[#E6A024] dark:hover:text-[#E6A024] transition-colors";
                 }
             });
 
