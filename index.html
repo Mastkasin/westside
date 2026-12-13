@@ -127,10 +127,16 @@
             </div>
         </div>
         
-        <!-- Hoofdknop (Opent modal) -->
+        <!-- Hoofdknop (Opent Takeaway modal) -->
         <button onclick="openModal()" 
            class="bg-[#385A1F] text-[#FDFCF8] font-amatic text-3xl md:text-5xl font-bold px-10 py-4 md:px-14 md:py-5 rounded-full shadow-lg hover:bg-[#2c4718] hover:shadow-xl transition-all transform hover:scale-105 mt-2" data-i18n="btn_order">
             Bestel nu op Takeaway.com
+        </button>
+
+        <!-- Tweede hoofdknop (Opent Appartementen modal) -->
+        <button onclick="openAptModal()" 
+           class="bg-[#385A1F] text-[#FDFCF8] font-amatic text-3xl md:text-5xl font-bold px-10 py-4 md:px-14 md:py-5 rounded-full shadow-lg hover:bg-[#2c4718] hover:shadow-xl transition-all transform hover:scale-105 mt-4" data-i18n="btn_apartments">
+            Boek nu een appartement
         </button>
     </header>
 
@@ -166,7 +172,7 @@
             <div class="bg-white organic-shadow rounded-2xl p-6 flex flex-col items-center justify-center aspect-square text-center border-2 border-transparent hover:border-[#E6A024]/30 group">
                 <svg class="w-12 h-12 mb-4 text-[#E6A024] group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                 <h3 class="font-amatic text-[#385A1F] font-bold text-3xl mb-1 mt-2" data-i18n="vapes">MEER</h3>
-                <p class="text-sm text-gray-500 font-semibold" data-i18n="vapes_desc">(E-)sigaretten & tabakswaren</p>
+                <p class="text-sm text-gray-500 font-semibold" data-i18n="vapes_desc">Vapes & benodigdheden</p>
             </div>
 
         </div>
@@ -177,7 +183,7 @@
         <h2 class="font-amatic text-5xl md:text-6xl text-center font-bold mb-10"><span class="text-[#385A1F]" data-i18n="our_locations">ONZE</span> <span class="text-[#E6A024]" data-i18n="locations">LOCATIES</span></h2>
         
         <div class="space-y-8">
-            <!-- Locatie 1 (Prof. J. Vercoulliestraat) -->
+            <!-- Locatie 1 (Prof. J. Vercoulliestraat - Westside Nachtwinkel 1) -->
             <div class="bg-white organic-shadow p-6 md:p-10 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center border-2 border-[#E6A024]/10 hover:border-[#E6A024]/40 transition-colors">
                 <div class="mb-6 md:mb-0">
                     <div class="flex items-end mb-4 select-none">
@@ -201,7 +207,7 @@
                 </a>
             </div>
 
-            <!-- Locatie 2 (Torhoutsesteenweg) -->
+            <!-- Locatie 2 (Torhoutsesteenweg - westside1 nachtwinkel) -->
             <div class="bg-white organic-shadow p-6 md:p-10 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center border-2 border-[#E6A024]/10 hover:border-[#E6A024]/40 transition-colors">
                 <div class="mb-6 md:mb-0">
                     <div class="flex items-end mb-4 select-none">
@@ -224,6 +230,30 @@
                     Routebeschrijving
                 </a>
             </div>
+
+            <!-- Locatie 3 (Westside Appartementen - Exact straatadres Torhoutsesteenweg 444) -->
+            <div class="bg-white organic-shadow p-6 md:p-10 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center border-2 border-[#E6A024]/10 hover:border-[#E6A024]/40 transition-colors">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-end mb-4 select-none flex-wrap gap-y-2">
+                        <div class="flex flex-col items-start leading-[0.7]">
+                            <span class="font-amatic text-[3.5rem] text-[#E6A024] font-bold">WEST</span>
+                            <span class="font-amatic text-[3.5rem] text-[#E6A024] font-bold">SIDE</span>
+                        </div>
+                        <span class="font-amatic text-[3rem] sm:text-[4rem] text-[#385A1F] font-bold leading-[0.75] ml-3 pb-1" data-i18n="loc3_apartments">APPARTEMENTEN</span>
+                        <span class="font-amatic text-3xl md:text-4xl text-gray-400 font-bold ml-4 pb-1 hidden sm:block" data-i18n="loc2_region">CENTRUM</span>
+                    </div>
+
+                    <p class="text-gray-600 font-medium mb-1 flex items-center mt-4 md:mt-0">
+                        <svg class="w-5 h-5 mr-2 text-[#385A1F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Torhoutsesteenweg 444, 8400 Oostende
+                    </p>
+                    <p class="font-bold text-sm mt-3 text-[#385A1F]" data-i18n="loc3_subtitle">West Side Roses Appartement & West Side Appartement</p>
+                </div>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Torhoutsesteenweg+444,+8400+Oostende" target="_blank" rel="noopener noreferrer"
+                   class="bg-[#FDFCF8] border-2 border-[#385A1F] text-[#385A1F] hover:bg-[#385A1F] hover:text-white font-amatic text-2xl md:text-3xl font-bold px-8 py-2 md:py-3 rounded-full transition-colors whitespace-nowrap w-full md:w-auto text-center mt-2 md:mt-0 shadow-sm" data-i18n="route">
+                    Routebeschrijving
+                </a>
+            </div>
         </div>
     </section>
 
@@ -236,7 +266,7 @@
         </div>
     </footer>
 
-    <!-- Order Modal (Popup) -->
+    <!-- Order Modal (Takeaway.com Popup) -->
     <div id="orderModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
         <div class="bg-white organic-shadow rounded-3xl p-6 md:p-10 max-w-2xl w-full border-2 border-[#E6A024]/20 transform scale-95 transition-transform duration-300 shadow-2xl relative">
             <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-[#d9534f] transition-colors p-2">
@@ -247,7 +277,7 @@
             
             <div class="grid md:grid-cols-2 gap-6">
                 <!-- Optie 1 -->
-                <a id="link-loc1" href="https://www.takeaway.com/be/menu/west-side-1-oostende" target="_blank" onclick="closeModal()" class="block p-6 border-2 border-gray-100 rounded-2xl hover:border-[#E6A024] hover:bg-[#FDFCF8] transition-all group organic-shadow text-center md:text-left relative overflow-hidden">
+                <a id="link-loc1" href="https://www.takeaway.com/be/menu/west-side-1-oostende" target="_blank" rel="noopener noreferrer" onclick="closeModal()" class="block p-6 border-2 border-gray-100 rounded-2xl hover:border-[#E6A024] hover:bg-[#FDFCF8] transition-all group organic-shadow text-center md:text-left relative overflow-hidden">
                     <div class="font-amatic text-4xl text-[#E6A024] font-bold mb-2 group-hover:scale-105 transition-transform origin-center md:origin-left">WEST SIDE 1</div>
                     <div class="text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider" data-i18n="loc1_region">WESTERKWARTIER</div>
                     <p class="text-sm text-gray-600 font-medium">Prof. J. Vercoulliestraat 30<br>8400 Oostende</p>
@@ -255,7 +285,7 @@
                 </a>
                 
                 <!-- Optie 2 -->
-                <a id="link-loc2" href="https://www.takeaway.com/be/menu/west-side-2" target="_blank" onclick="closeModal()" class="block p-6 border-2 border-gray-100 rounded-2xl hover:border-[#E6A024] hover:bg-[#FDFCF8] transition-all group organic-shadow text-center md:text-left relative overflow-hidden">
+                <a id="link-loc2" href="https://www.takeaway.com/be/menu/west-side-2" target="_blank" rel="noopener noreferrer" onclick="closeModal()" class="block p-6 border-2 border-gray-100 rounded-2xl hover:border-[#E6A024] hover:bg-[#FDFCF8] transition-all group organic-shadow text-center md:text-left relative overflow-hidden">
                     <div class="font-amatic text-4xl text-[#E6A024] font-bold mb-2 group-hover:scale-105 transition-transform origin-center md:origin-left">WEST SIDE 2</div>
                     <div class="text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider" data-i18n="loc2_region">CENTRUM</div>
                     <p class="text-sm text-gray-600 font-medium">Torhoutsesteenweg 444<br>8400 Oostende</p>
@@ -269,6 +299,51 @@
         </div>
     </div>
 
+    <!-- Apartments Modal (Booking.com Popup) -->
+    <div id="apartmentModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white organic-shadow rounded-3xl p-6 md:p-10 max-w-2xl w-full border-2 border-[#E6A024]/20 transform scale-95 transition-transform duration-300 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeAptModal()" class="absolute top-4 right-4 text-gray-400 hover:text-[#d9534f] transition-colors p-2">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <h2 class="font-amatic text-4xl md:text-5xl font-bold text-[#385A1F] mb-8 text-center" data-i18n="apt_modal_title">Kies je appartement</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Appartement 1: West Side Roses Appartement -->
+                <a id="link-apt1" href="https://www.booking.com/hotel/be/west-side-roses-appartement.nl.html" target="_blank" rel="noopener noreferrer" onclick="closeAptModal()" class="flex flex-col justify-between p-6 border-2 border-gray-100 rounded-2xl hover:border-[#E6A024] hover:bg-[#FDFCF8] transition-all group organic-shadow text-center md:text-left relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="font-amatic text-3xl md:text-4xl text-[#E6A024] font-bold mb-2 group-hover:scale-105 transition-transform origin-center md:origin-left">WEST SIDE ROSES APPARTEMENT</div>
+                        <p class="text-sm text-gray-600 font-medium leading-relaxed mb-5" data-i18n="apt1_facilities">2 slaapkamers · Woonkamer · Volledig uitgeruste keuken · Gratis WiFi · Rookvrij · ~2 km van het strand</p>
+                    </div>
+                    <div class="relative z-10 pt-2">
+                        <span class="inline-block bg-[#385A1F] text-[#FDFCF8] group-hover:bg-[#2c4718] font-amatic text-2xl font-bold px-6 py-1.5 rounded-full transition-colors shadow-sm" data-i18n="btn_booking">
+                            Boek op Booking.com
+                        </span>
+                    </div>
+                    <svg class="absolute bottom-4 right-4 w-10 h-10 text-gray-100 group-hover:text-[#E6A024]/20 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                </a>
+                
+                <!-- Appartement 2: West Side Appartement -->
+                <a id="link-apt2" href="https://www.booking.com/hotel/be/westside-n-w.nl.html" target="_blank" rel="noopener noreferrer" onclick="closeAptModal()" class="flex flex-col justify-between p-6 border-2 border-gray-100 rounded-2xl hover:border-[#E6A024] hover:bg-[#FDFCF8] transition-all group organic-shadow text-center md:text-left relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="font-amatic text-3xl md:text-4xl text-[#E6A024] font-bold mb-2 group-hover:scale-105 transition-transform origin-center md:origin-left">WEST SIDE APPARTEMENT</div>
+                        <p class="text-sm text-gray-600 font-medium leading-relaxed mb-5" data-i18n="apt2_facilities">2 slaapkamers · Uitzicht op de stad · Bad & douche · Uitgeruste keuken · Gratis WiFi · Rookvrij</p>
+                    </div>
+                    <div class="relative z-10 pt-2">
+                        <span class="inline-block bg-[#385A1F] text-[#FDFCF8] group-hover:bg-[#2c4718] font-amatic text-2xl font-bold px-6 py-1.5 rounded-full transition-colors shadow-sm" data-i18n="btn_booking">
+                            Boek op Booking.com
+                        </span>
+                    </div>
+                    <svg class="absolute bottom-4 right-4 w-10 h-10 text-gray-100 group-hover:text-[#E6A024]/20 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                </a>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <button onclick="closeAptModal()" class="text-gray-500 hover:text-gray-800 font-bold text-sm underline decoration-2 underline-offset-4" data-i18n="modal_cancel">Annuleren</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts (Vertalingen & Modal & Tijd) -->
     <script>
         // --- VERTALINGEN ---
@@ -277,52 +352,79 @@
                 loading: "LADEN...", open_now: "NU OPEN", closed_now: "NU GESLOTEN", temp_closed: "GESLOTEN (VAKANTIE)",
                 open_until: "Open tot", closed_until: "Gesloten. Vandaag open om",
                 btn_order: "Bestel nu op Takeaway.com",
+                btn_apartments: "Boek nu een appartement",
                 our: "ONZE", essentials: "ESSENTIALS",
                 drinks: "DRINKS", drinks_desc: "Fris, bier & spirits",
                 snacks: "SNACKS", snacks_desc: "Chips & zoetigheden",
                 food: "ETEN", food_desc: "Maaltijden & brood",
-                vapes: "MEER", vapes_desc: "(E-)sigaretten & tabakswaren",
+                vapes: "MEER", vapes_desc: "Vapes & benodigdheden",
                 our_locations: "ONZE", locations: "LOCATIES",
                 loc1_region: "WESTERKWARTIER", loc2_region: "CENTRUM",
+                loc3_apartments: "APPARTEMENTEN",
+                loc3_subtitle: "West Side Roses Appartement & West Side Appartement",
                 route: "Routebeschrijving",
                 modal_title: "Kies je locatie", modal_cancel: "Annuleren",
+                apt_modal_title: "Kies je appartement",
+                apt1_facilities: "2 slaapkamers · Woonkamer · Volledig uitgeruste keuken · Gratis WiFi · Rookvrij · ~2 km van het strand",
+                apt2_facilities: "2 slaapkamers · Uitzicht op de stad · Bad & douche · Uitgeruste keuken · Gratis WiFi · Rookvrij",
+                btn_booking: "Boek op Booking.com",
                 company_number: "Ondernemingsnummer",
                 link_loc1: "https://www.takeaway.com/be/menu/west-side-1-oostende",
-                link_loc2: "https://www.takeaway.com/be/menu/west-side-2"
+                link_loc2: "https://www.takeaway.com/be/menu/west-side-2",
+                link_apt1: "https://www.booking.com/hotel/be/west-side-roses-appartement.nl.html",
+                link_apt2: "https://www.booking.com/hotel/be/westside-n-w.nl.html"
             },
             fr: {
                 loading: "CHARGEMENT...", open_now: "OUVERT", closed_now: "FERMÉ", temp_closed: "FERMÉ (VACANCES)",
                 open_until: "Ouvert jusqu'à", closed_until: "Fermé. Ouvert aujourd'hui à",
                 btn_order: "Commandez sur Takeaway.com",
+                btn_apartments: "Réserver un appartement",
                 our: "NOS", essentials: "ESSENTIELS",
                 drinks: "BOISSONS", drinks_desc: "Sodas, bières & spiritueux",
                 snacks: "SNACKS", snacks_desc: "Chips & sucreries",
                 food: "NOURRITURE", food_desc: "Repas & pain",
-                vapes: "PLUS", vapes_desc: "(E-)cigarettes & tabac",
+                vapes: "PLUS", vapes_desc: "Vapes & accessoires",
                 our_locations: "NOS", locations: "EMPLACEMENTS",
                 loc1_region: "WESTERKWARTIER", loc2_region: "CENTRUM",
+                loc3_apartments: "APPARTEMENTS",
+                loc3_subtitle: "West Side Roses Appartement & West Side Appartement",
                 route: "Itinéraire",
                 modal_title: "Choisissez votre emplacement", modal_cancel: "Annuler",
+                apt_modal_title: "Choisissez votre appartement",
+                apt1_facilities: "2 chambres · Salon · Cuisine entièrement équipée · Wi-Fi gratuit · Non-fumeurs · ~2 km de la plage",
+                apt2_facilities: "2 chambres · Vue sur la ville · Baignoire & douche · Cuisine équipée · Wi-Fi gratuit · Non-fumeurs",
+                btn_booking: "Réserver sur Booking.com",
                 company_number: "Numéro d'entreprise",
                 link_loc1: "https://www.takeaway.com/be-fr/menu/west-side-1-oostende",
-                link_loc2: "https://www.takeaway.com/be-fr/menu/west-side-2"
+                link_loc2: "https://www.takeaway.com/be-fr/menu/west-side-2",
+                link_apt1: "https://www.booking.com/hotel/be/west-side-roses-appartement.fr.html",
+                link_apt2: "https://www.booking.com/hotel/be/westside-n-w.fr.html"
             },
             en: {
                 loading: "LOADING...", open_now: "OPEN NOW", closed_now: "CLOSED", temp_closed: "CLOSED (HOLIDAY)",
                 open_until: "Open until", closed_until: "Closed. Opens today at",
                 btn_order: "Order now on Takeaway.com",
+                btn_apartments: "Book an apartment now",
                 our: "OUR", essentials: "ESSENTIALS",
                 drinks: "DRINKS", drinks_desc: "Sodas, beer & spirits",
                 snacks: "SNACKS", snacks_desc: "Chips & sweets",
                 food: "FOOD", food_desc: "Meals & bread",
-                vapes: "MORE", vapes_desc: "(E-)cigarettes & tobacco",
+                vapes: "MORE", vapes_desc: "Vapes & accessories",
                 our_locations: "OUR", locations: "LOCATIONS",
                 loc1_region: "WESTERKWARTIER", loc2_region: "CENTRUM",
+                loc3_apartments: "APARTMENTS",
+                loc3_subtitle: "West Side Roses Appartement & West Side Appartement",
                 route: "Directions",
                 modal_title: "Choose your location", modal_cancel: "Cancel",
+                apt_modal_title: "Choose your apartment",
+                apt1_facilities: "2 bedrooms · Living room · Fully equipped kitchen · Free WiFi · Non-smoking · ~2 km from the beach",
+                apt2_facilities: "2 bedrooms · City view · Bath & shower · Equipped kitchen · Free WiFi · Non-smoking",
+                btn_booking: "Book on Booking.com",
                 company_number: "Enterprise number",
                 link_loc1: "https://www.takeaway.com/be-en/menu/west-side-1-oostende",
-                link_loc2: "https://www.takeaway.com/be-en/menu/west-side-2"
+                link_loc2: "https://www.takeaway.com/be-en/menu/west-side-2",
+                link_apt1: "https://www.booking.com/hotel/be/west-side-roses-appartement.en-gb.html",
+                link_apt2: "https://www.booking.com/hotel/be/westside-n-w.en-gb.html"
             }
         };
 
@@ -348,11 +450,13 @@
 
             document.getElementById('link-loc1').href = translations[lang].link_loc1;
             document.getElementById('link-loc2').href = translations[lang].link_loc2;
+            document.getElementById('link-apt1').href = translations[lang].link_apt1;
+            document.getElementById('link-apt2').href = translations[lang].link_apt2;
 
             checkOpenStatus();
         }
 
-        // --- MODAL LOGICA ---
+        // --- TAKEAWAY MODAL LOGICA ---
         const modal = document.getElementById('orderModal');
         const modalInner = modal.querySelector('.bg-white');
 
@@ -378,6 +482,34 @@
 
         modal.addEventListener('click', (e) => {
             if (e.target === modal) closeModal();
+        });
+
+        // --- APPARTEMENTEN MODAL LOGICA ---
+        const aptModal = document.getElementById('apartmentModal');
+        const aptModalInner = aptModal.querySelector('.bg-white');
+
+        function openAptModal() {
+            aptModal.classList.remove('hidden');
+            aptModal.classList.add('flex');
+            
+            setTimeout(() => {
+                aptModal.classList.remove('opacity-0');
+                aptModalInner.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeAptModal() {
+            aptModal.classList.add('opacity-0');
+            aptModalInner.classList.add('scale-95');
+            
+            setTimeout(() => {
+                aptModal.classList.add('hidden');
+                aptModal.classList.remove('flex');
+            }, 300);
+        }
+
+        aptModal.addEventListener('click', (e) => {
+            if (e.target === aptModal) closeAptModal();
         });
 
         // --- WINKEL CONFIGURATIE ---
